@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="/styles/datoscliente.css">
+</head>
+<body>
+    <h1>Editar Cliente</h1>
+
+        <form th:action="@{/datoscliente}" th:object="${client}" method="post">
+
+            <input type="hidden" th:field="*{id}"/>
+
+            <label>Nombre:</label>
+            <input type="text" th:field="*{nombre}" /><br/>
+
+            <label>Dirección:</label>
+            <input type="text" th:field="*{direccion}" /><br/>
+
+            <label>Teléfono:</label>
+            <input type="text" th:field="*{telefono}" /><br/>
+
+            <label>Fecha de nacimiento:</label>
+            <input type="date" th:field="*{fecha_nacimiento}" /><br/>
+
+            <button>Guardar Cambios</button>
+        </form>
+</body>
+</html>
+
+</body>
+</html>

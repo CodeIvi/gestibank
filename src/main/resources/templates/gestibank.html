@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión Clientes</title>
+    <link rel="stylesheet" href="/styles/gestibank.css">
+</head>
+<body>
+
+    <table>
+        <tr>
+            <td>Código</td>
+            <td>Nombre</td>
+            <td>Dirección</td>
+            <td>Teléfono</td>
+            <td>Fecha de nacimiento</td>
+        </tr>
+
+        <tr th:each="cliente : ${clientes}">
+            <td th:text="${cliente.getId()}"></td>
+            <td th:text="${cliente.nombre}"></td>
+            <td th:text="${cliente.getDireccion()}"></td>
+            <td th:text="${cliente.getTelefono()}"></td>
+            <td th:text="${cliente.getFecha_nacimiento()}"></td>
+            <td id="botones">
+
+                <form th:action="@{/datoscliente}" method="Get">
+                    <input type="hidden" name="id" th:value="${cliente.id}">
+                    <button>Editar</button>
+                </form>
+
+                <form th:action="@{/gestibank}" method="post">
+                    <input type="hidden" name="id" th:value="${cliente.id}">
+                    <button>Borrar</button>
+                </form>
+
+            </td>
+        </tr>
+    </table>
+
+    <div>
+        <form th:action="@{/gestibank}" th:object="${nuevoCliente}" method="post">
+
+            <input type="text" th:field="*{nombre}">
+            <input type="text" th:field="*{direccion}">
+            <input type="text" th:field="*{telefono}">
+            <input type="text" th:field="*{fecha_nacimiento}">
+
+            <button>Añadir</button>
+        </form>
+    </div>
+        <div th:if="${creado}">
+            <span th:text="${creado}"></span>
+        </div>
+
+
+
+    <form th:action="@{/gestibank}" method="post">
+        <input type="text" name="buscarnombre" >
+        <button>Buscar</button>
+    </form>
+
+</body>
+</html>
